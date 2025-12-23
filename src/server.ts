@@ -1,6 +1,9 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { config } from './config/index.js';
+import { encounterRoutes } from './routes/encounters.js';
+import { auditRoutes } from './routes/audit.js';
+import { errorHandler, notFoundHandler } from './middleware/error-handler.js';
 
 const fastify = Fastify({
   logger: {
@@ -18,6 +21,14 @@ await fastify.register(cors);
 fastify.get('/health', async () => {
   return { status: 'ok', timestamp: new Date().toISOString() };
 });
+
+// Register routes
+await fastify.register(encounterRoutes);
+await fastify.register(auditRoutes);
+
+// Register error handlers
+fastify.setErrorHandler(errorHandler);
+fastify.setNotFoundHandler(notFoundHandler);
 
 // Start server
 const start = async () => {

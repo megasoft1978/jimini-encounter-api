@@ -35,6 +35,7 @@ export function errorHandler(
   const statusCode = error.statusCode || 500;
 
   // Prepare error response
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const response: any = {
     error: error.name || 'Error',
     message: statusCode === 500

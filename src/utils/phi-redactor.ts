@@ -75,6 +75,7 @@ export class PHIRedactor {
    * @param obj - Object potentially containing PHI
    * @returns New object with PHI fields replaced by '[REDACTED-PHI]'
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   static redact(obj: any): any {
     // Handle primitives
     if (obj === null || obj === undefined) {
@@ -91,6 +92,7 @@ export class PHIRedactor {
     }
 
     // Handle objects
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const redacted: any = {};
 
     for (const key in obj) {
@@ -117,6 +119,7 @@ export class PHIRedactor {
    * Redact PHI from error objects
    * Errors might contain PHI in message or stack trace
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   static redactError(error: any): any {
     return {
       message: error?.message || 'Unknown error',

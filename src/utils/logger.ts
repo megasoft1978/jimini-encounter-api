@@ -15,6 +15,7 @@ export const logger = {
   /**
    * Info level logging (normal operations)
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   info(message: string, data?: any): void {
     const timestamp = new Date().toISOString();
     const redactedData = data ? PHIRedactor.redact(data) : undefined;
@@ -30,6 +31,7 @@ export const logger = {
   /**
    * Warning level logging (recoverable issues)
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   warn(message: string, data?: any): void {
     const timestamp = new Date().toISOString();
     const redactedData = data ? PHIRedactor.redact(data) : undefined;
@@ -45,6 +47,7 @@ export const logger = {
   /**
    * Error level logging (failures)
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   error(message: string, error?: any): void {
     const timestamp = new Date().toISOString();
     const redactedError = error ? PHIRedactor.redactError(error) : undefined;
@@ -60,6 +63,7 @@ export const logger = {
   /**
    * Debug level logging (development only)
    */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   debug(message: string, data?: any): void {
     if (process.env.NODE_ENV === 'development') {
       const timestamp = new Date().toISOString();

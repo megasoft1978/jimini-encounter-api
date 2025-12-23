@@ -26,7 +26,7 @@ describe('PHI Redaction', () => {
 
       expect(redacted.patientId).toBe('[REDACTED-PHI]');
       expect(redacted.encounterType).toBe('follow_up');
-      expect(redacted.providerId).toBe('123e4567-e89b-12d3-a456-426614174000');
+      expect(redacted.providerId).toBe('[REDACTED-PHI]'); // providerId is also PHI
     });
 
     it('should redact all PHI fields', () => {

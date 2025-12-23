@@ -19,7 +19,7 @@ describe('Encounter Validation', () => {
       const validData = {
         patientId: '550e8400-e29b-41d4-a716-446655440000',
         providerId: '123e4567-e89b-12d3-a456-426614174000',
-        encounterDate: '2024-12-22T10:00:00Z',
+        encounterDate: '2025-12-23T10:00:00Z',
         encounterType: 'initial_assessment',
         clinicalData: {
           notes: 'Patient presented with anxiety symptoms'
@@ -37,7 +37,7 @@ describe('Encounter Validation', () => {
       const invalidData = {
         patientId: 'not-a-uuid',
         providerId: '123e4567-e89b-12d3-a456-426614174000',
-        encounterDate: '2024-12-22T10:00:00Z',
+        encounterDate: '2025-12-23T10:00:00Z',
         encounterType: 'initial_assessment'
       };
 
@@ -55,7 +55,7 @@ describe('Encounter Validation', () => {
       const invalidData = {
         patientId: '550e8400-e29b-41d4-a716-446655440000',
         providerId: '123e4567-e89b-12d3-a456-426614174000',
-        encounterDate: '2024-12-22T10:00:00Z',
+        encounterDate: '2025-12-23T10:00:00Z',
         encounterType: 'invalid_type'
       };
 
@@ -79,7 +79,7 @@ describe('Encounter Validation', () => {
       const validData = {
         patientId: '550e8400-e29b-41d4-a716-446655440000',
         providerId: '123e4567-e89b-12d3-a456-426614174000',
-        encounterDate: '2024-12-22T10:00:00Z',
+        encounterDate: '2025-12-23T10:00:00Z',
         encounterType: 'follow_up'
       };
 
@@ -109,8 +109,8 @@ describe('Encounter Validation', () => {
       const validFilters = {
         patientId: '550e8400-e29b-41d4-a716-446655440000',
         encounterType: 'follow_up',
-        startDate: '2024-01-01T00:00:00Z',
-        endDate: '2024-12-31T23:59:59Z'
+        startDate: '2025-01-01T00:00:00Z',
+        endDate: '2025-12-31T23:59:59Z'
       };
 
       const result = EncounterFiltersSchema.safeParse(validFilters);

@@ -1,0 +1,49 @@
+GET http://localhost:3000/encounters
+
+###
+
+POST http://localhost:3000/encounters
+Content-Type: application/json
+X-API-Key: demo-provider-key-001
+
+{
+    "patientId": "550e8400-e29b-41d4-a716-446655440000",
+    "providerId": "123e4567-e89b-12d3-a456-426614174000",
+    "encounterDate": "2025-12-23T10:00:00Z",
+    "encounterType": "initial_assessment",
+    "clinicalData": {"notes": "Test"}
+}
+
+###
+
+GET http://localhost:3000/encounters/f022a64d-4f49-48d9-816e-e3f4297343ae
+Content-Type: application/json
+X-API-Key: demo-provider-key-001
+
+
+###
+
+POST http://localhost:3000/encounters
+Content-Type: application/json
+X-API-Key: demo-provider-key-001
+
+{
+    "patientId": "not-a-uuid",
+    "providerId": "123e4567-e89b-12d3-a456-426614174000",
+    "encounterDate": "2025-12-23T10:00:00Z",
+    "encounterType": "initial_assessment",
+    "clinicalData": {"notes": "Test"}
+}
+
+###
+
+GET http://localhost:3000/encounters?encounterType=initial_assessment
+Content-Type: application/json
+X-API-Key: demo-provider-key-001
+
+
+###
+
+GET http://localhost:3000/audit/encounters
+Content-Type: application/json
+X-API-Key: demo-provider-key-001

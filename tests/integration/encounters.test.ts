@@ -52,7 +52,7 @@ describe('Encounter API Integration', () => {
         payload: {
           patientId: '550e8400-e29b-41d4-a716-446655440000',
           providerId: '123e4567-e89b-12d3-a456-426614174000',
-          encounterDate: '2024-12-22T10:00:00Z',
+          encounterDate: '2025-12-23T10:00:00Z',
           encounterType: 'initial_assessment',
           clinicalData: {
             notes: 'Test notes'
@@ -79,7 +79,7 @@ describe('Encounter API Integration', () => {
         payload: {
           patientId: '550e8400-e29b-41d4-a716-446655440000',
           providerId: '123e4567-e89b-12d3-a456-426614174000',
-          encounterDate: '2024-12-22T10:00:00Z',
+          encounterDate: '2025-12-23T10:00:00Z',
           encounterType: 'initial_assessment'
         }
       });
@@ -132,7 +132,7 @@ describe('Encounter API Integration', () => {
         payload: {
           patientId: 'not-a-uuid',
           providerId: '123e4567-e89b-12d3-a456-426614174000',
-          encounterDate: '2024-12-22T10:00:00Z',
+          encounterDate: '2025-12-23T10:00:00Z',
           encounterType: 'initial_assessment'
         }
       });
@@ -158,7 +158,7 @@ describe('Encounter API Integration', () => {
         payload: {
           patientId: '550e8400-e29b-41d4-a716-446655440000',
           providerId: '123e4567-e89b-12d3-a456-426614174000',
-          encounterDate: '2024-12-22T10:00:00Z',
+          encounterDate: '2025-12-23T10:00:00Z',
           encounterType: 'follow_up'
         }
       });
@@ -226,7 +226,7 @@ describe('Encounter API Integration', () => {
         payload: {
           patientId: '550e8400-e29b-41d4-a716-446655440000',
           providerId: '123e4567-e89b-12d3-a456-426614174000',
-          encounterDate: '2024-12-22T10:00:00Z',
+          encounterDate: '2025-12-23T10:00:00Z',
           encounterType: 'initial_assessment'
         }
       });

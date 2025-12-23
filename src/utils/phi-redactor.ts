@@ -24,6 +24,9 @@ export class PHIRedactor {
     'patientId',
     'patient_id',
     'patientid',
+    'providerId',    // Provider UUID is PHI - identifies healthcare provider
+    'provider_id',
+    'providerid',
 
     // Personal information
     'name',

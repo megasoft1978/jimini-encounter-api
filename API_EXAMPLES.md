@@ -31,7 +31,7 @@ curl http://localhost:3000/health
 ```json
 {
   "status": "ok",
-  "timestamp": "2024-01-15T10:30:00.000Z"
+  "timestamp": "2025-01-15T10:30:00.000Z"
 }
 ```
 
@@ -49,7 +49,7 @@ curl -X POST http://localhost:3000/encounters \
   -d '{
     "patientId": "550e8400-e29b-41d4-a716-446655440000",
     "providerId": "660e8400-e29b-41d4-a716-446655440001",
-    "encounterDate": "2024-01-15T10:30:00Z",
+    "encounterDate": "2025-01-15T10:30:00Z",
     "encounterType": "initial_assessment",
     "clinicalData": {
       "chiefComplaint": "Annual checkup",
@@ -70,11 +70,11 @@ curl -X POST http://localhost:3000/encounters \
     "encounterId": "770e8400-e29b-41d4-a716-446655440002",
     "patientId": "550e8400-e29b-41d4-a716-446655440000",
     "providerId": "660e8400-e29b-41d4-a716-446655440001",
-    "encounterDate": "2024-01-15T10:30:00.000Z",
+    "encounterDate": "2025-01-15T10:30:00.000Z",
     "encounterType": "initial_assessment",
     "status": "completed",
-    "createdAt": "2024-01-15T10:35:00.000Z",
-    "updatedAt": "2024-01-15T10:35:00.000Z",
+    "createdAt": "2025-01-15T10:35:00.000Z",
+    "updatedAt": "2025-01-15T10:35:00.000Z",
     "clinicalData": {
       "chiefComplaint": "Annual checkup",
       "vitalSigns": {
@@ -127,11 +127,11 @@ curl http://localhost:3000/encounters/770e8400-e29b-41d4-a716-446655440002 \
     "encounterId": "770e8400-e29b-41d4-a716-446655440002",
     "patientId": "550e8400-e29b-41d4-a716-446655440000",
     "providerId": "660e8400-e29b-41d4-a716-446655440001",
-    "encounterDate": "2024-01-15T10:30:00.000Z",
+    "encounterDate": "2025-01-15T10:30:00.000Z",
     "encounterType": "initial_assessment",
     "status": "completed",
-    "createdAt": "2024-01-15T10:35:00.000Z",
-    "updatedAt": "2024-01-15T10:35:00.000Z",
+    "createdAt": "2025-01-15T10:35:00.000Z",
+    "updatedAt": "2025-01-15T10:35:00.000Z",
     "clinicalData": {
       "chiefComplaint": "Annual checkup",
       "vitalSigns": {
@@ -190,13 +190,13 @@ curl "http://localhost:3000/encounters?encounterType=initial_assessment" \
 
 **Filter by Date Range:**
 ```bash
-curl "http://localhost:3000/encounters?startDate=2024-01-01T00:00:00Z&endDate=2024-01-31T23:59:59Z" \
+curl "http://localhost:3000/encounters?startDate=2025-01-01T00:00:00Z&endDate=2025-01-31T23:59:59Z" \
   -H "X-API-Key: demo-provider-key-001"
 ```
 
 **Combined Filters:**
 ```bash
-curl "http://localhost:3000/encounters?patientId=550e8400-e29b-41d4-a716-446655440000&encounterType=initial_assessment&startDate=2024-01-01T00:00:00Z" \
+curl "http://localhost:3000/encounters?patientId=550e8400-e29b-41d4-a716-446655440000&encounterType=initial_assessment&startDate=2025-01-01T00:00:00Z" \
   -H "X-API-Key: demo-provider-key-001"
 ```
 
@@ -209,11 +209,11 @@ curl "http://localhost:3000/encounters?patientId=550e8400-e29b-41d4-a716-4466554
       "encounterId": "770e8400-e29b-41d4-a716-446655440002",
       "patientId": "550e8400-e29b-41d4-a716-446655440000",
       "providerId": "660e8400-e29b-41d4-a716-446655440001",
-      "encounterDate": "2024-01-15T10:30:00.000Z",
+      "encounterDate": "2025-01-15T10:30:00.000Z",
       "encounterType": "initial_assessment",
       "status": "completed",
-      "createdAt": "2024-01-15T10:35:00.000Z",
-      "updatedAt": "2024-01-15T10:35:00.000Z"
+      "createdAt": "2025-01-15T10:35:00.000Z",
+      "updatedAt": "2025-01-15T10:35:00.000Z"
     }
   ],
   "count": 1
@@ -252,13 +252,13 @@ curl "http://localhost:3000/audit/encounters?resourceId=770e8400-e29b-41d4-a716-
 
 **Filter by Date Range:**
 ```bash
-curl "http://localhost:3000/audit/encounters?startDate=2024-01-01T00:00:00Z&endDate=2024-01-31T23:59:59Z" \
+curl "http://localhost:3000/audit/encounters?startDate=2025-01-01T00:00:00Z&endDate=2025-01-31T23:59:59Z" \
   -H "X-API-Key: demo-admin-key-001"
 ```
 
 **Combined Filters:**
 ```bash
-curl "http://localhost:3000/audit/encounters?userId=provider-001&action=READ&startDate=2024-01-15T00:00:00Z" \
+curl "http://localhost:3000/audit/encounters?userId=provider-001&action=READ&startDate=2025-01-15T00:00:00Z" \
   -H "X-API-Key: demo-admin-key-001"
 ```
 
@@ -273,7 +273,7 @@ curl "http://localhost:3000/audit/encounters?userId=provider-001&action=READ&sta
       "resourceType": "encounter",
       "resourceId": "770e8400-e29b-41d4-a716-446655440002",
       "userId": "provider-001",
-      "timestamp": "2024-01-15T10:35:00.000Z",
+      "timestamp": "2025-01-15T10:35:00.000Z",
       "ipAddress": "192.168.1.100",
       "userAgent": "curl/7.64.1"
     },
@@ -283,7 +283,7 @@ curl "http://localhost:3000/audit/encounters?userId=provider-001&action=READ&sta
       "resourceType": "encounter",
       "resourceId": "770e8400-e29b-41d4-a716-446655440002",
       "userId": "provider-001",
-      "timestamp": "2024-01-15T10:36:00.000Z",
+      "timestamp": "2025-01-15T10:36:00.000Z",
       "ipAddress": "192.168.1.100",
       "userAgent": "curl/7.64.1"
     }
@@ -306,9 +306,9 @@ Valid values for the `encounterType` field:
 All dates must be in ISO 8601 format with timezone:
 
 ```
-2024-01-15T10:30:00Z          # UTC
-2024-01-15T10:30:00-05:00     # EST
-2024-01-15T10:30:00.000Z      # UTC with milliseconds
+2025-01-15T10:30:00Z          # UTC
+2025-01-15T10:30:00-05:00     # EST
+2025-01-15T10:30:00.000Z      # UTC with milliseconds
 ```
 
 ## Error Handling
@@ -378,8 +378,8 @@ ENCOUNTER=$(curl -X POST http://localhost:3000/encounters \
   -d '{
     "patientId": "550e8400-e29b-41d4-a716-446655440000",
     "providerId": "660e8400-e29b-41d4-a716-446655440001",
-    "encounterDate": "2024-01-15T10:30:00Z",
-    "encounterType": "consultation"
+    "encounterDate": "2025-01-15T10:30:00Z",
+    "encounterType": "follow_up"
   }')
 
 # Extract encounter ID (using jq)

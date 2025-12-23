@@ -50,7 +50,7 @@ curl -X POST http://localhost:3000/encounters \
     "patientId": "550e8400-e29b-41d4-a716-446655440000",
     "providerId": "660e8400-e29b-41d4-a716-446655440001",
     "encounterDate": "2024-01-15T10:30:00Z",
-    "encounterType": "consultation",
+    "encounterType": "initial_assessment",
     "clinicalData": {
       "chiefComplaint": "Annual checkup",
       "vitalSigns": {
@@ -71,7 +71,7 @@ curl -X POST http://localhost:3000/encounters \
     "patientId": "550e8400-e29b-41d4-a716-446655440000",
     "providerId": "660e8400-e29b-41d4-a716-446655440001",
     "encounterDate": "2024-01-15T10:30:00.000Z",
-    "encounterType": "consultation",
+    "encounterType": "initial_assessment",
     "status": "completed",
     "createdAt": "2024-01-15T10:35:00.000Z",
     "updatedAt": "2024-01-15T10:35:00.000Z",
@@ -128,7 +128,7 @@ curl http://localhost:3000/encounters/770e8400-e29b-41d4-a716-446655440002 \
     "patientId": "550e8400-e29b-41d4-a716-446655440000",
     "providerId": "660e8400-e29b-41d4-a716-446655440001",
     "encounterDate": "2024-01-15T10:30:00.000Z",
-    "encounterType": "consultation",
+    "encounterType": "initial_assessment",
     "status": "completed",
     "createdAt": "2024-01-15T10:35:00.000Z",
     "updatedAt": "2024-01-15T10:35:00.000Z",
@@ -184,7 +184,7 @@ curl "http://localhost:3000/encounters?providerId=660e8400-e29b-41d4-a716-446655
 
 **Filter by Encounter Type:**
 ```bash
-curl "http://localhost:3000/encounters?encounterType=consultation" \
+curl "http://localhost:3000/encounters?encounterType=initial_assessment" \
   -H "X-API-Key: demo-provider-key-001"
 ```
 
@@ -196,7 +196,7 @@ curl "http://localhost:3000/encounters?startDate=2024-01-01T00:00:00Z&endDate=20
 
 **Combined Filters:**
 ```bash
-curl "http://localhost:3000/encounters?patientId=550e8400-e29b-41d4-a716-446655440000&encounterType=consultation&startDate=2024-01-01T00:00:00Z" \
+curl "http://localhost:3000/encounters?patientId=550e8400-e29b-41d4-a716-446655440000&encounterType=initial_assessment&startDate=2024-01-01T00:00:00Z" \
   -H "X-API-Key: demo-provider-key-001"
 ```
 
@@ -210,7 +210,7 @@ curl "http://localhost:3000/encounters?patientId=550e8400-e29b-41d4-a716-4466554
       "patientId": "550e8400-e29b-41d4-a716-446655440000",
       "providerId": "660e8400-e29b-41d4-a716-446655440001",
       "encounterDate": "2024-01-15T10:30:00.000Z",
-      "encounterType": "consultation",
+      "encounterType": "initial_assessment",
       "status": "completed",
       "createdAt": "2024-01-15T10:35:00.000Z",
       "updatedAt": "2024-01-15T10:35:00.000Z"
@@ -296,21 +296,10 @@ curl "http://localhost:3000/audit/encounters?userId=provider-001&action=READ&sta
 
 Valid values for the `encounterType` field:
 
-- `consultation` - Standard medical consultation
-- `emergency` - Emergency department visit
-- `follow-up` - Follow-up appointment
-- `procedure` - Medical procedure
-- `lab-review` - Laboratory results review
-- `telemedicine` - Remote/virtual consultation
-
-## Encounter Status
-
-Valid values for the `status` field:
-
-- `scheduled` - Encounter scheduled but not yet occurred
-- `in-progress` - Encounter currently happening
-- `completed` - Encounter finished
-- `cancelled` - Encounter cancelled
+- `initial_assessment` - First encounter/assessment with patient
+- `follow_up` - Follow-up visit or session
+- `treatment_session` - Ongoing treatment session
+- `crisis_intervention` - Emergency or crisis response
 
 ## Date Formats
 
@@ -427,7 +416,7 @@ const createEncounter = async () => {
       patientId: '550e8400-e29b-41d4-a716-446655440000',
       providerId: '660e8400-e29b-41d4-a716-446655440001',
       encounterDate: new Date().toISOString(),
-      encounterType: 'consultation'
+      encounterType: 'initial_assessment'
     })
   });
 

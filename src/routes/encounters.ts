@@ -38,8 +38,8 @@ export async function encounterRoutes(fastify: FastifyInstance) {
     },
     async (request, reply) => {
       try {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const encounter = await encounterService.createEncounter(
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           request.body as any,
           request.userId
         );
